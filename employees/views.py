@@ -32,14 +32,15 @@ def add_employee(request):
         # Extract normal fields
         first_name = request.POST.get("firstName")
         last_name = request.POST.get("lastName")
+        date_of_birth = request.POST.get("DateOfBirth")
         phone = request.POST.get("phone")
         department = request.POST.get("department")
-        position = request.POST.get("position")
+        designation = request.POST.get("position")
         site = request.POST.get("site")
         employee_id = request.POST.get("employeeId")
         start_date = request.POST.get("startDate")
         status = request.POST.get("status")
-        aadhar = request.POST.get("aadhar")
+        aadhar_number = request.POST.get("aadhar")
         email = request.POST.get("email")
         pan_number = request.POST.get("panNumber")
         bank_account_number = request.POST.get("bankAccountNumber")
@@ -71,15 +72,17 @@ def add_employee(request):
         employee = Employee.objects.create(
             first_name=first_name,
             last_name=last_name,
+            date_of_birth=date_of_birth,
             phone=phone,
             department=department,
-            position=position,
+            designation=designation,
             site=site,
             employee_id=employee_id,
             start_date=start_date,
+            date_of_resignation="",
             status=status,
             email=email,
-            aadhar=aadhar,
+            aadhar_number=aadhar_number,
             pan_number=pan_number,
             bank_account_number=bank_account_number,
             ifsc_code=ifsc_code,
@@ -117,8 +120,8 @@ def add_employee(request):
 def get_employee(request):
     if request.method == "GET":
         employees = Employee.objects.all().values(
-            "id", "first_name", "last_name", "phone", "department", "position",
-            "site", "employee_id", "start_date", "email","aadhar_number", "pan_number",
+            "id", "first_name", "last_name","date_of_birth", "phone", "department", "designation",
+            "site", "employee_id", "start_date","date_of_resignation", "email","aadhar_number", "pan_number",
             "bank_account_number", "ifsc_code", "alternate_mobile_number",
             "permanent_address", "village", "permanent_district", "permanent_state",
             "postal_pin_code", "present_address", "address_line1", "address_line2",

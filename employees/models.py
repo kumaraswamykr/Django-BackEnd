@@ -8,11 +8,11 @@ class Employee(models.Model):
     date_of_birth = models.DateField()
     phone = models.CharField(max_length=15)
     department = models.CharField(max_length=100)
-    Designation = models.CharField(max_length=100)
+    designation = models.CharField(max_length=100)
     site = models.CharField(max_length=100)
     employee_id = models.CharField(max_length=50, unique=True)
     start_date = models.DateField()
-    Date_Of_Resignation = models.CharField(max_length=100)
+    date_of_resignation = models.CharField(max_length=100)
     status = models.CharField(max_length=100, blank=True, null=True)
 
     # General Details
