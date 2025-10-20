@@ -3,7 +3,7 @@ from django.shortcuts import render
 from django.http import JsonResponse , HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 # Create your views here.
-from .models import Employee
+from .models import Employee,Client,Department,Designation
 from django.db.models import Max
 from django.conf import settings
 from django.contrib.auth import authenticate
@@ -117,7 +117,31 @@ def add_employee(request):
     return JsonResponse({"error": "Invalid method"}, status=405)
 
 
-def get_employee(request):
+def get_clientDetails(request):
+    if request.method == "GET":
+        Clients = Client.objects.all().values(
+            "id", "client_name", "address", "contact_person", "contact_email", "contact_phone", "created_at", "updated_at", "company_belongs"
+        )
+
+        # Convert QuerySet to list and add full file URLs
+        Client_list = list(Clients)
+     
+
+        return JsonResponse(Client_list, safe=False, status=200)
+    return JsonResponse({"error": "Invalid method"}, status=405)
+
+def get_departments_by_client(request, client_id):
+    departments = Department.objects.filter(client_id=client_id).values("id", "department_name")
+    return JsonResponse(list(departments), safe=False, status=200)
+    return JsonResponse({"error": "Invalid method"}, status=405)
+
+def get_designations_by_department(request, department_id):
+    designations = Designation.objects.filter(department_id=department_id).values("id", "designation_name")
+    return JsonResponse(list(designations), safe=False)
+
+
+
+def get_employee(request): 
     if request.method == "GET":
         employees = Employee.objects.all().values(
             "id", "first_name", "last_name","date_of_birth", "phone", "department", "designation",

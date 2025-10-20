@@ -97,7 +97,7 @@ CORS_ALLOW_ALL_ORIGINS = True  # (for dev only; restrict later in production)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'tfs',    # Database name
+        'NAME': 'workforce',    # Database name
         'USER': 'postgres',         # PostgreSQL username
         'PASSWORD': 'Srldc@123',     # PostgreSQL password
         'HOST': 'localhost',             # 'localhost' or IP address of your DB server
